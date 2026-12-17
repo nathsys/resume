@@ -150,6 +150,13 @@
 \section{Projects}
     \resumeSubHeadingListStart
       \resumeProjectHeading
+          {\textbf{Sunsnake: no\_std Chess Engine} $|$ \emph{Rust, no\_std, Cortex-M4, UCI} $|$ \href{https://lichess.org/@/sunsnake-engine}{\underline{Play on lichess}}}{Dec. 2026 -- Present}
+          \resumeItemListStart
+            \resumeItem{Wrote a UCI chess engine in no\_std, allocation-free Rust; one engine crate builds for desktop and STM32F411 (Cortex-M4, 128 KB RAM) behind a small host trait}
+            \resumeItem{Alpha-beta search with iterative deepening, quiescence, transposition table and tapered PeSTO evaluation; the transposition table cut nodes searched at depth 7 from 5.2M to 0.85M}
+            \resumeItem{Plays as a live lichess bot, automatically tested, built and deployed from a Proxmox homelab container}
+          \resumeItemListEnd
+      \resumeProjectHeading
           {\textbf{UART Bootloader for STM32F4} $|$ \emph{Rust, no\_std, STM32, UART, Python}}{Oct. 2026 -- Present}
           \resumeItemListStart
             \resumeItem{Wrote a slotted bootloader (under 16 KB) in no\_std Rust for an STM32F411 (Cortex-M4): validates the application's vector table, sets VTOR and jumps to it}
@@ -167,12 +174,6 @@
             \resumeItem{Built a single-threaded perft engine (counts every position reachable at a fixed depth) tuned purely for throughput: 2.4 billion positions/s on perft(7) without hashing (1.3 s, Ryzen 9 7900X)}
             \resumeItem{Removed runtime branching via templates on side to move, depth and en passant, PEXT attack tables, precomputed pin/check masks and AVX-512 setwise counting of slider and knight moves}
             \resumeItem{Verified exact counts through depth 9 (2.4 trillion positions) and over 700,000 perftcheck cases; tests run in CI}
-          \resumeItemListEnd
-      \resumeProjectHeading
-          {\textbf{Sunsnake: Reusable Chess Move-Generation Library} $|$ \emph{C++20, CMake, BMI2, PGO}}{Jul. 2024 -- Jul. 2026}
-          \resumeItemListStart
-            \resumeItem{Designed a reusable C++20 CMake library with legal move generation, make/unmake and incremental Zobrist hashing, ready for a search algorithm to build on}
-            \resumeItem{About 500 million positions/s on perft(7) single-threaded (BMI2 PEXT/PDEP, PGO); exact counts through depth 8, fuzz-tested against Stockfish, tests in CI}
           \resumeItemListEnd
     \resumeSubHeadingListEnd
 
