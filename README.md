@@ -2,7 +2,7 @@
 
 [![Resume](https://github.com/nathsys/resume/raw/render/resume.png)](https://github.com/nathsys/resume/releases/latest/download/Nathanael_Mohanu_Resume.pdf)
 
-LaTeX source of my resume. Every push to `main` builds the PDF, attaches it to the [latest release](../../releases/tag/latest) and updates the image above.
+LaTeX source of my resume.
 
 ## Credits
 
