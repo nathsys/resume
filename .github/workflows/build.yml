@@ -1,0 +1,40 @@
+name: Build resume
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+      - run: mv main.pdf Nathanael_Mohanu_Resume.pdf
+      - name: Render a preview image
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+          pdftoppm -png -r 150 -singlefile Nathanael_Mohanu_Resume.pdf resume
+      - name: Publish the preview to the render branch
+        run: |
+          mkdir render && cp resume.png render/ && cd render
+          git init -q -b render
+          git add resume.png
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Render"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" render
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resume
+          path: Nathanael_Mohanu_Resume.pdf
+      - name: Publish to the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Latest resume" --notes "Built automatically from main."
+          gh release upload latest Nathanael_Mohanu_Resume.pdf --clobber
