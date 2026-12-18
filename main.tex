@@ -153,8 +153,7 @@
           {\textbf{Sunsnake: no\_std Chess Engine} $|$ \emph{Rust, no\_std, Cortex-M4, UCI} $|$ \href{https://lichess.org/@/sunsnake-engine}{\underline{Play on lichess}}}{Dec. 2026 -- Present}
           \resumeItemListStart
             \resumeItem{Wrote a UCI chess engine in no\_std, allocation-free Rust; one engine crate builds for desktop and STM32F411 (Cortex-M4, 128 KB RAM) behind a small host trait}
-            \resumeItem{Alpha-beta search with iterative deepening, quiescence, transposition table and tapered PeSTO evaluation; the transposition table cut nodes searched at depth 7 from 5.2M to 0.85M}
-            \resumeItem{Plays as a live lichess bot, automatically tested, built and deployed from a Proxmox homelab container}
+            \resumeItem{Alpha-beta search with iterative deepening, quiescence search, transposition table, null-move pruning, killer moves and a tapered PeSTO evaluation}
           \resumeItemListEnd
       \resumeProjectHeading
           {\textbf{UART Bootloader for STM32F4} $|$ \emph{Rust, no\_std, STM32, UART, Python}}{Oct. 2026 -- Present}
